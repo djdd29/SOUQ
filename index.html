@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b16">
+<title>SOUQ — سوقك الرقمي</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+:root{--bg:#090b16;--surface:#111528;--surface2:#171d33;--line:#252d49;--muted:#929bb7;--white:#f7f8ff;--accent:#9b7bff;--accent2:#6e4bdf;--green:#31d69a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 85% 0%,#5733a52b,transparent 36%),radial-gradient(ellipse at 0% 55%,#1e77a018,transparent 32%)}
+header{height:76px;position:sticky;top:0;z-index:10;background:#090b16eF;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff10}
+.nav{max-width:1120px;height:100%;margin:auto;padding:0 22px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:24px;font-weight:700;letter-spacing:1px}.logo b{color:var(--accent)}
+.menuBtn{width:44px;height:44px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:white;font-size:22px;cursor:pointer}
+nav{display:none;position:absolute;top:66px;left:18px;right:18px;background:#151a2d;border:1px solid var(--line);border-radius:18px;padding:10px;box-shadow:0 20px 60px #0009}
+nav.show{display:grid;grid-template-columns:1fr 1fr;gap:7px}nav button{background:transparent;color:white;border:0;text-align:right;padding:13px;border-radius:12px;font:inherit;cursor:pointer}nav button:hover{background:#ffffff12}
+main{position:relative;max-width:1120px;margin:0 auto;padding:36px 22px 70px}
+.view{display:none}.view.active{display:block}
+.hero{position:relative;overflow:hidden;border:1px solid #8e75ed45;border-radius:30px;padding:clamp(27px,6vw,64px);background:linear-gradient(120deg,#211b45 0%,#17152e 47%,#111528 100%);box-shadow:0 25px 80px #0003}
+.hero:after{content:"S";position:absolute;left:5%;top:-75px;font-size:300px;font-weight:700;color:#ffffff08;pointer-events:none}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#c9bcff;background:#9b7bff18;border:1px solid #9b7bff35;border-radius:30px;padding:7px 13px;font-size:13px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.3;margin:20px 0 10px;max-width:700px}
+.lead{color:#c0c5d9;line-height:2;max-width:620px;font-size:16px;margin:0 0 24px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}.btn{border:0;border-radius:13px;padding:13px 20px;font:600 15px inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.primary{background:linear-gradient(135deg,#a48aff,#7655e8);color:white;box-shadow:0 8px 24px #7958df45}.ghost{background:#ffffff0b;border:1px solid #ffffff20;color:white}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 38px}
+.stat,.card,.panel{background:linear-gradient(145deg,#151a2d,#101426);border:1px solid var(--line);border-radius:20px}
+.stat{padding:19px}.stat strong{display:block;font-size:26px;color:#c6b6ff}.stat span{color:var(--muted);font-size:13px}
+.sectionHead{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:35px 0 16px}.sectionHead h2{font-size:23px;margin:0}.sectionHead p{color:var(--muted);margin:4px 0 0;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{padding:20px;transition:.2s}.card:hover{transform:translateY(-3px);border-color:#7660bd}
+.cardIcon{width:45px;height:45px;border-radius:14px;display:grid;place-items:center;background:#9b7bff20;font-size:22px;margin-bottom:14px}
+.card h3{margin:0 0 7px}.card p{color:var(--muted);line-height:1.8;font-size:14px;margin:0 0 15px}
+.textBtn{background:none;border:0;color:#c3b3ff;font:600 14px inherit;cursor:pointer;padding:0}
+.panel{padding:22px;margin-top:18px}.muted{color:var(--muted);line-height:1.9}
+input,select,textarea{width:100%;background:#0b1020;color:white;border:1px solid var(--line);border-radius:12px;padding:13px 14px;font:inherit;margin:7px 0 13px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+label{font-size:14px;color:#d7daea}
+.groupRow{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:14px 0}.groupRow:last-child{border:0}
+.tag{font-size:12px;color:#cbbcff;background:#9b7bff18;padding:5px 10px;border-radius:30px}
+.smallBtn{background:#272044;color:#e4dcff;border:1px solid #58458e;border-radius:10px;padding:9px 13px;text-decoration:none;white-space:nowrap}
+.result{padding:11px 13px;margin:8px 0;border-radius:11px;background:#171d33;border:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.notice{background:#282114;color:#f5d99a;border:1px solid #70572a;padding:13px;border-radius:12px;margin-top:14px;font-size:13px;line-height:1.8}
+footer{position:relative;border-top:1px solid var(--line);padding:30px 20px;text-align:center;color:var(--muted)}
+.wa{display:inline-flex;align-items:center;gap:9px;background:#147b50;color:white;text-decoration:none;padding:13px 19px;border-radius:13px;margin-top:12px;font-weight:600}
+@media(max-width:720px){main{padding:22px 15px 50px}.stats{gap:8px}.stat{padding:14px 10px}.stat strong{font-size:22px}.cards{grid-template-columns:1fr}.sectionHead{align-items:start;flex-direction:column}.hero{border-radius:23px}.nav{padding:0 16px}}
+@media(min-width:850px){.menuBtn{display:none}nav{display:flex!important;position:static;background:none;border:0;box-shadow:none;padding:0;gap:5px}nav button{padding:10px 14px}nav.show{display:flex}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+ <div class="logo">SOUQ<b>.</b></div>
+ <button class="menuBtn" id="menuBtn" aria-label="القائمة">☰</button>
+ <nav id="menu">
+  <button data-view="home">الرئيسية</button><button data-view="groups">قروبات واتساب</button>
+  <button data-view="hunter">أفكار اليوزرات</button><button data-view="add">إضافة قروب</button>
+  <button data-view="about">من نحن</button>
+ </nav>
+</div></header>
+<main>
+<section id="home" class="view active">
+ <div class="hero">
+  <span class="eyebrow">✦ أهلاً بك في سوقك الرقمي</span>
+  <h1>هلا والله! نورت <span style="color:#b9a5ff">SOUQ</span> 👋</h1>
+  <p class="lead">مكان يجمع المهتمين بالبيع والشراء، قروبات واتساب، وأدوات تساعدك تكتشف أفكار يوزرات جديدة. تصفّح الأقسام وابدأ.</p>
+  <div class="actions"><button class="btn primary" data-go="groups">استكشف القروبات <span>←</span></button><button class="btn ghost" data-go="hunter">جرّب مولّد اليوزرات</button></div>
+ </div>
+ <div class="stats">
+  <div class="stat"><strong id="totalCount">0</strong><span>قروبات مضافة</span></div>
+  <div class="stat"><strong>5</strong><span>أقسام في القائمة</span></div>
+  <div class="stat"><strong>24/7</strong><span>تواصل واتساب</span></div>
+ </div>
+ <div class="sectionHead"><div><h2>وش تبي تسوي اليوم؟</h2><p>اختر القسم المناسب لك</p></div></div>
+ <div class="cards">
+  <article class="card"><div class="cardIcon">💬</div><h3>قروبات واتساب</h3><p>تصفح روابط قروبات البيع والشراء المصنّفة.</p><button class="textBtn" data-go="groups">دخول القسم ←</button></article>
+  <article class="card"><div class="cardIcon">⚡</div><h3>أفكار اليوزرات</h3><p>ولّد أسماء مقترحة لمنصاتك المفضلة.</p><button class="textBtn" data-go="hunter">دخول القسم ←</button></article>
+  <article class="card"><div class="cardIcon">➕</div><h3>أضف قروبك</h3><p>شارك رابط دعوة عام تملكه مع زوار الموقع.</p><button class="textBtn" data-go="add">إضافة الآن ←</button></article>
+ </div>
+</section>
+<section id="groups" class="view">
+ <div class="sectionHead"><div><h1>قروبات واتساب 💬</h1><p>ابحث عن القروب المناسب لك</p></div></div>
+ <div class="panel"><input id="searchGroup" placeholder="ابحث باسم القروب أو التصنيف..."><div id="groupList" class="muted">ما فيه قروبات مضافة حالياً. تقدر تضيف روابطك من قسم إضافة قروب.</div></div>
+</section>
+<section id="hunter" class="view">
+ <div class="sectionHead"><div><h1>مختبر اليوزرات ⚡</h1><p>أفكار أسماء جديدة في ثوانٍ</p></div></div>
+ <div class="panel">
+  <label>اختر المنصة</label><select id="platform"><option>Discord</option><option>Roblox</option><option>Snapchat</option><option>TikTok</option><option>WhatsApp</option></select>
+  <label>اكتب كلمة أو حروف (اختياري)</label><input id="seed" maxlength="12" placeholder="مثال: n7x">
+  <button class="btn primary" id="generate">✨ إنشاء اقتراحات</button><div id="suggestions"></div>
+  <div class="notice">تنبيه: هذه اقتراحات أسماء وليست فحصاً للتوفر. ما نعرض اللون الأخضر أو الأحمر على أنه نتيجة حقيقية من المنصة بدون تحقق رسمي.</div>
+ </div>
+</section>
+<section id="add" class="view">
+ <div class="sectionHead"><div><h1>إضافة قروب جديد ➕</h1><p>خلّ مجتمعك يوصل للمهتمين</p></div></div>
+ <div class="panel"><p class="muted">اكتب كل قروب في سطر بهذا التنسيق: اسم القروب | التصنيف | رابط الدعوة</p>
+  <textarea id="bulkGroups" rows="6" placeholder="سوق عام | بيع وشراء | https://chat.whatsapp.com/رابطك"></textarea>
+  <button class="btn primary" id="saveGroups">حفظ القروبات</button><button class="btn ghost" id="clearGroups">مسح القائمة</button><p id="saveMsg" class="muted"></p>
+  <small class="muted">الحفظ على هذا المتصفح فقط. يلزم ربط قاعدة بيانات حتى تظهر الإضافات لكل زوار الموقع.</small>
+ </div>
+</section>
+<section id="about" class="view">
+ <div class="sectionHead"><div><h1>عن SOUQ</h1><p>كل شيء في مكان واحد</p></div></div>
+ <div class="panel"><p class="muted">SOUQ مساحة بسيطة لاستعراض قروبات البيع والشراء وأفكار أسماء المستخدمين. نحرص على عرض روابط واضحة، ولا ندّعي أن أي رابط أو يوزر متاح قبل التحقق منه.</p></div>
+</section>
+</main>
+<footer><div>عندك استفسار أو تبي تضيف قروبات؟</div><a class="wa" href="https://wa.me/966572195502?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%D9%83%D9%85" target="_blank" rel="noopener">☏ تواصل معنا عبر واتساب · 0572195502</a><p style="margin-top:24px;font-size:12px">© SOUQ — جميع الحقوق محفوظة</p></footer>
+<script>
+const views=[...document.querySelectorAll('.view')],menu=document.getElementById('menu');
+function openView(id){views.forEach(v=>v.classList.toggle('active',v.id===id));menu.classList.remove('show');window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>openView(b.dataset.view));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>openView(b.dataset.go));
+document.getElementById('menuBtn').onclick=()=>menu.classList.toggle('show');
+let groups=[];try{groups=JSON.parse(localStorage.getItem('souqGroups')||'[]')}catch(e){}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){document.getElementById('totalCount').textContent=groups.length;let q=document.getElementById('searchGroup').value.toLowerCase();let rows=groups.filter(g=>(g.name+' '+g.category).toLowerCase().includes(q));document.getElementById('groupList').innerHTML=rows.length?rows.map(g=>`<div class="groupRow"><div><b>${esc(g.name)}</b><br><span class="tag">${esc(g.category)}</span></div><a class="smallBtn" href="${g.url}" target="_blank" rel="noopener">فتح القروب ↗</a></div>`).join(''):'لا توجد نتائج مطابقة.'}
+render();document.getElementById('searchGroup').oninput=render;
+document.getElementById('saveGroups').onclick=()=>{let added=0;for(let line of document.getElementById('bulkGroups').value.split('\n')){let p=line.split('|').map(x=>x.trim());if(p.length!==3)continue;try{let u=new URL(p[2]);if(u.protocol==='https:'&&u.hostname==='chat.whatsapp.com'&&!groups.some(g=>g.url===u.href)){groups.push({name:p[0],category:p[1],url:u.href});added++}}catch(e){}}localStorage.setItem('souqGroups',JSON.stringify(groups));render();document.getElementById('saveMsg').textContent=`تمت إضافة ${added} رابط من ناحية الصيغة. اختبر الروابط قبل نشرها.`};
+document.getElementById('clearGroups').onclick=()=>{if(confirm('متأكد من مسح جميع القروبات؟')){groups=[];localStorage.removeItem('souqGroups');render();document.getElementById('saveMsg').textContent='تم مسح القائمة.'}};
+document.getElementById('generate').onclick=()=>{let platform=document.getElementById('platform').value,seed=(document.getElementById('seed').value||'user').replace(/[^a-zA-Z0-9_]/g,'').toLowerCase()||'user',parts=['x','_7','n7','hub','vip','q8','01','it','ksa','z'];let a=Array.from({length:20},(_,i)=>seed+parts[i%10]+(i>9?Math.floor(i/2):''));document.getElementById('suggestions').innerHTML=`<h3>اقتراحات ${esc(platform)}</h3>`+a.map(x=>`<div class="result"><code>${esc(x)}</code><button class="smallBtn" onclick="navigator.clipboard.writeText('${x}')">نسخ</button></div>`).join('')};
+</script>
+</body></html>
